@@ -473,6 +473,7 @@
           <label><input type="checkbox" name="intereses" value="Software para restós y afines"> Software para restós y afines</label>
           <label><input type="checkbox" name="intereses" value="Software para retail y minoristas"> Software para retail y minoristas</label>
           <label><input type="checkbox" name="intereses" value="Web, branding y apps"> Web, branding y apps</label>
+          <button type="button" class="all" data-all-int>TODOS</button>
         </div>
       </div>
 
@@ -616,6 +617,11 @@
     q1Error.hidden = true;
   });
   needs.forEach(c => c.addEventListener("change", () => { q1Error.hidden = true; }));
+  const intereses = [...document.querySelectorAll('.picks input[name="intereses"]')];
+  document.querySelector(".picks [data-all-int]").addEventListener("click", () => {
+    const selectAll = !intereses.every(c => c.checked);
+    intereses.forEach(c => { c.checked = selectAll; });
+  });
   q1.addEventListener("input", () => { q1Error.hidden = true; });
 
   function showThanks() {
