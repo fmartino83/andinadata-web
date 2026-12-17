@@ -452,8 +452,9 @@
       </div>
       <div class="row2">
         <div><label for="f-telefono">Teléfono</label><input id="f-telefono" name="telefono" type="tel" required autocomplete="tel" placeholder="Ej.: +54 9 2945 123456"></div>
-        <div><label for="f-empresa">Empresa <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input id="f-empresa" name="empresa" type="text" autocomplete="organization"></div>
+        <div><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" required autocomplete="organization"></div>
       </div>
+      <div><label for="f-rubro">Rubro</label><input id="f-rubro" name="rubro" type="text" required placeholder="Ej.: gastronomía, comercio, servicios, industria"></div>
 
       <div>
         <label id="q-int"><span class="qnum">1.</span>Elegí los productos y servicios de tu interés</label>
@@ -656,6 +657,7 @@
         `Email: ${data.get("email")}`,
         `Teléfono: ${data.get("telefono")}`,
         `Empresa: ${data.get("empresa") || "-"}`,
+        `Rubro: ${data.get("rubro")}`,
         "",
         `1. Productos y servicios de interés: ${data.get("productos_servicios_interes")}`,
         "",
